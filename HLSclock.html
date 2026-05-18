@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>24 Hour Colour Clock</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      transition: background-color 1s linear;
+      overflow: hidden;
+    }
+    
+    #title {
+      position: absolute;
+      top: 100px;
+      font-size: 1.5rem;
+      color: rgb(255, 255, 255);
+      text-shadow: 0 0 8px rgb(97, 96, 96);
+    }
+
+    #clock {
+      font-size: 5rem;
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: rgb(255, 255, 255);
+      text-shadow: 0 0 10px rgb(97, 96, 96);
+    }
+
+    /* INFO BUTTON */
+    #infoBtn {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      background: rgba(255,255,255,0.25);
+      color: white;
+      backdrop-filter: blur(6px);
+      transition: 0.3s ease;
+    }
+
+    #infoBtn:hover {
+      background: rgba(255,255,255,0.4);
+      transform: translateX(-50%) scale(1.05);
+    }
+
+    /* INFO PANEL */
+    #info {
+      position: absolute;
+      bottom: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      font-size: 14px;
+      line-height: 1.4;
+
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    #info.show {
+      max-height: 300px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="title">What colour is the time?</div>
+  <div id="clock">00:00:00</div>
+
+  <!-- Info button -->
+  <button id="infoBtn">?</button>
+
+  <!-- Info panel -->
+  <div id="info">
+    This clock turns time into colour using the HSL colour system. Every second, the seconds value controls the hue (colour wheel). 
+    0 seconds starts at red, 20 seconds becomes green, and 40 seconds becomes blue. The background continuously cycles through colours as time passes.
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = now.getSeconds();
+
+      const displaySeconds = String(seconds).padStart(2, '0');
+
+      document.getElementById('clock').textContent =
+        `${hours}:${minutes}:${displaySeconds}`;
+
+      const hue = seconds * 6;
+
+      document.body.style.backgroundColor =
+        `hsl(${hue}, 95%, 49%)`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Toggle info
+    const btn = document.getElementById("infoBtn");
+    const info = document.getElementById("info");
+
+    btn.addEventListener("click", () => {
+      info.classList.toggle("show");
+    });
+  </script>
+
+</body>
+</html>
